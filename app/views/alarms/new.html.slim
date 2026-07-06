@@ -1,0 +1,24 @@
+div.max-w-md.mx-auto.flex.flex-col.gap-6
+  h1.text-2xl.font-bold New Alarm
+  
+  = form_with model: @alarm do |f|
+    .field.flex.flex-col.gap-2
+      = f.label :name
+      = f.text_field :name, class: "border rounded p-2"
+      = f.label :time
+      = f.datetime_field :time, class: "border rounded p-2"
+      = f.label :active
+      = f.check_box :active, class: "border rounded p-2"
+      / = f.label :repeats
+      / = f.check_box :repeats, class: "border rounded p-2"
+      / = f.label :frequency
+      / = f.text_field :frequency, class: "border rounded p-2"
+      / = f.label :interval
+      / = f.text_field :interval, class: "border rounded p-2"
+      / = f.label :days_of_week
+      / = f.text_field :days_of_week, class: "border rounded p-2"
+      / = f.label :repeat_until
+      / = f.text_field :repeat_until, class: "border rounded p-2"
+      = f.submit "Create Alarm", class: "border rounded p-2"
+
+  = link_to "Back to Alarms", root_path

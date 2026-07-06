@@ -1,0 +1,14 @@
+div.max-w-md.mx-auto.flex.flex-col.gap-6
+  h1.text-3xl.font-bold = @alarm.name
+  h2.text-1xl.font-bold = "Time"
+  h2.text-1xl = @alarm.time
+
+  = form_with model: @alarm do |f|
+    .field.flex.flex-col.gap-2
+      = f.label :time
+      = f.datetime_field :time, class: "border rounded p-2"
+      = f.label :active
+      = f.check_box :active, class: "border rounded p-2"
+      = f.submit "Update Alarm", class: "border rounded p-2"
+
+  = link_to "Back to Alarms", root_path
